@@ -3,54 +3,263 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Lock-In Cost Calculator — AgilePoint Marketing Demo</title>
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Inter -->
+  <title>AI Lock-In Cost-Savings Calculator — AgilePoint</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-          },
-          colors: {
-            navy: '#0F172A',
-            skyAccent: '#0EA5E9',
-            emeraldAccent: '#10B981',
-            amberRisk: '#F59E0B',
-            coralRisk: '#EF4444',
-          },
-        },
-      },
-    };
-  </script>
-
   <style>
-    body {
-      background-color: #F8FAFC;
-      color: #0F172A;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --navy: #0F172A;
+      --navy-soft: #1E293B;
+      --slate: #475569;
+      --slate-light: #64748B;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+
+      --emerald: #059669;
+      --emerald-bright: #10B981;
+      --emerald-bg: #ECFDF5;
+      --emerald-border: #A7F3D0;
+
+      --rose: #E11D48;
+      --rose-bg: #FFF1F2;
+      --rose-border: #FECDD3;
+
+      --sky: #0284C7;
+      --sky-bg: #F0F9FF;
+      --sky-border: #BAE6FD;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 12px 28px -6px rgba(15, 23, 42, 0.14);
     }
 
-    .tabular-nums {
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--navy);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tabular {
       font-variant-numeric: tabular-nums;
     }
 
-    /* Custom polished range sliders */
+    /* Top Announcement Bar */
+    .top-bar {
+      background: var(--navy);
+      color: #E2E8F0;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      padding: 9px 20px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .top-bar .dot {
+      color: var(--emerald-bright);
+      margin: 0 8px;
+    }
+    .top-bar strong {
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 0 22px;
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sky);
+      background: var(--sky-bg);
+      border: 1px solid var(--sky-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .header h1 {
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+    .header .subtitle {
+      font-size: 15px;
+      color: var(--slate);
+      margin-top: 6px;
+      max-width: 680px;
+    }
+
+    /* Preset Pills */
+    .presets-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 20px;
+    }
+    .presets-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--slate-light);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-right: 4px;
+    }
+    .preset-btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--slate);
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .preset-btn:hover {
+      border-color: var(--sky);
+      color: var(--sky);
+      background: var(--sky-bg);
+    }
+    .preset-btn.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Main 2-Column Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 24px;
+      padding: 24px 0 48px;
+      align-items: start;
+    }
+
+    /* Card Base */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Left Panel: Inputs */
+    .inputs-card {
+      padding: 22px;
+      position: sticky;
+      top: 20px;
+    }
+    .panel-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .reset-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sky);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+    .reset-link:hover {
+      text-decoration: underline;
+    }
+
+    .control-group {
+      margin-bottom: 20px;
+    }
+    .control-group:last-child {
+      margin-bottom: 0;
+    }
+    .control-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+    .control-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .control-value {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--sky);
+      background: var(--sky-bg);
+      border: 1px solid var(--sky-border);
+      padding: 2px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .control-hint {
+      font-size: 11.5px;
+      color: var(--slate-light);
+      margin-top: 5px;
+    }
+
+    /* Custom Range Slider */
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
       height: 6px;
-      border-radius: 9999px;
       background: #E2E8F0;
+      border-radius: 999px;
       outline: none;
       cursor: pointer;
     }
@@ -60,1068 +269,1533 @@
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      background: #0EA5E9;
+      background: var(--sky);
       border: 2.5px solid #FFFFFF;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
-      transition: transform 0.15s ease, background-color 0.15s ease;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+      transition: transform 0.12s ease;
     }
     input[type="range"]::-webkit-slider-thumb:hover {
       transform: scale(1.12);
-      background: #0284C7;
     }
     input[type="range"]::-moz-range-thumb {
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      background: #0EA5E9;
+      background: var(--sky);
       border: 2.5px solid #FFFFFF;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+    }
+    .range-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--slate-light);
+      margin-top: 4px;
     }
 
-    /* Smooth transitions for hero card & bar segments */
-    .smooth-width {
+    /* Segmented Option Cards */
+    .option-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .option-card {
+      font-family: inherit;
+      width: 100%;
+      text-align: left;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+    .option-card:hover {
+      border-color: var(--sky-border);
+      background: #F8FCFF;
+    }
+    .option-card.active {
+      border-color: var(--sky);
+      background: var(--sky-bg);
+      box-shadow: 0 0 0 1px rgba(2, 132, 199, 0.15);
+    }
+    .option-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+      display: block;
+    }
+    .option-sub {
+      font-size: 11px;
+      color: var(--slate-light);
+      display: block;
+      margin-top: 1px;
+    }
+    .option-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--slate);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .option-card.active .option-badge {
+      color: var(--sky);
+      border-color: var(--sky-border);
+    }
+
+    /* Toggle Switch Box */
+    .toggle-box {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      margin-top: 18px;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .toggle-text strong {
+      font-size: 12.5px;
+      color: #92400E;
+      display: block;
+    }
+    .toggle-text span {
+      font-size: 11px;
+      color: #B45309;
+      display: block;
+      margin-top: 1px;
+    }
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 42px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .slider-switch {
+      position: absolute;
+      inset: 0;
+      background: #CBD5E1;
+      border-radius: 999px;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+    .slider-switch::before {
+      content: "";
+      position: absolute;
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background: white;
+      border-radius: 50%;
+      transition: 0.2s;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+    .switch input:checked + .slider-switch {
+      background: var(--rose);
+    }
+    .switch input:checked + .slider-switch::before {
+      transform: translateX(18px);
+    }
+    .hike-sliders {
+      display: none;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed #FCD34D;
+    }
+    .hike-sliders.open {
+      display: block;
+    }
+
+    /* Right Panel Stack */
+    .results-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* 1. Hero Savings Banner */
+    .hero-savings {
+      background: linear-gradient(135deg, #065F46 0%, #059669 52%, #10B981 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 28px 30px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-savings::after {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 220px;
+      height: 220px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #A7F3D0;
+      margin-bottom: 6px;
+    }
+    .hero-amount {
+      font-size: clamp(34px, 5vw, 52px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 14px;
+    }
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(4px);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+    .hero-summary {
+      font-size: 15px;
+      color: #ECFDF5;
+      max-width: 720px;
+      line-height: 1.5;
+    }
+    .hero-summary strong {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    /* 2. Three-Column Snapshot Cards */
+    .snapshot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .snap-card {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      border-top-width: 4px;
+    }
+    .snap-card.without {
+      border-top-color: var(--rose);
+      background: linear-gradient(180deg, var(--rose-bg) 0%, #FFFFFF 55%);
+    }
+    .snap-card.with {
+      border-top-color: var(--sky);
+      background: linear-gradient(180deg, var(--sky-bg) 0%, #FFFFFF 55%);
+    }
+    .snap-card.savings {
+      border-top-color: var(--emerald);
+      background: linear-gradient(180deg, var(--emerald-bg) 0%, #FFFFFF 55%);
+    }
+    .snap-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .snap-card.without .snap-label { color: var(--rose); }
+    .snap-card.with .snap-label { color: var(--sky); }
+    .snap-card.savings .snap-label { color: var(--emerald); }
+
+    .snap-value {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      margin: 6px 0 4px;
+      line-height: 1.1;
+    }
+    .snap-card.savings .snap-value {
+      color: var(--emerald);
+    }
+    .snap-meta {
+      font-size: 12.5px;
+      color: var(--slate);
+      font-weight: 500;
+    }
+
+    /* 3. Interactive Visual Comparison Chart */
+    .chart-card {
+      padding: 22px 24px;
+    }
+    .section-heading {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .section-sub {
+      font-size: 12.5px;
+      color: var(--slate-light);
+      margin-bottom: 18px;
+    }
+    .bar-row {
+      margin-bottom: 16px;
+    }
+    .bar-row:last-child {
+      margin-bottom: 0;
+    }
+    .bar-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .bar-track {
+      width: 100%;
+      height: 36px;
+      background: #F1F5F9;
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 8px;
       transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .bar-fill.rose {
+      background: linear-gradient(90deg, #BE123C 0%, #E11D48 100%);
+    }
+    .bar-fill.sky {
+      background: linear-gradient(90deg, #0369A1 0%, #0284C7 100%);
+      min-width: 6px;
+    }
+    .savings-gap-box {
+      flex: 1;
+      height: 100%;
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(16, 185, 129, 0.1),
+        rgba(16, 185, 129, 0.1) 6px,
+        rgba(16, 185, 129, 0.2) 6px,
+        rgba(16, 185, 129, 0.2) 12px
+      );
+      border: 1.5px dashed var(--emerald);
+      border-left: none;
+      border-radius: 0 8px 8px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--emerald);
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 0 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    @keyframes modalFadeIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+    /* 4. Breakdown Table */
+    .table-card {
+      overflow: hidden;
+    }
+    .table-card-header {
+      padding: 20px 24px 14px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    thead th {
+      text-align: left;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--slate-light);
+      background: #F8FAFC;
+      padding: 10px 16px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    thead th.num, tbody td.num, tfoot td.num {
+      text-align: right;
+    }
+    thead th.col-without { color: var(--rose); }
+    thead th.col-with { color: var(--sky); }
+    thead th.col-save { color: var(--emerald); }
+
+    tbody td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--navy);
+      vertical-align: top;
+    }
+    tbody td .item-title {
+      font-weight: 600;
+      display: block;
+    }
+    tbody td .item-sub {
+      font-size: 11.5px;
+      color: var(--slate-light);
+      display: block;
+      margin-top: 2px;
+    }
+    tbody td .hrs-sub {
+      font-size: 11px;
+      color: var(--slate-light);
+      display: block;
+      margin-top: 2px;
+      font-weight: 400;
+    }
+    tbody td.val-without {
+      font-weight: 600;
+      color: #9F1239;
+    }
+    tbody td.val-with {
+      font-weight: 600;
+      color: #0369A1;
+    }
+    tbody td.val-save {
+      font-weight: 700;
+      color: var(--emerald);
+      background: rgba(236, 253, 245, 0.55);
+    }
+    tfoot td {
+      padding: 14px 16px;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    tfoot td .hrs-sub {
+      font-size: 11.5px;
+      color: #94A3B8;
+      display: block;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+    tfoot td.total-save {
+      color: #34D399;
+      background: #064E3B;
+    }
+
+    /* 5. Disclaimer Box */
+    .disclaimer-box {
+      background: #F1F5F9;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      font-size: 12px;
+      color: var(--slate);
+      line-height: 1.55;
+    }
+    .disclaimer-box strong {
+      color: var(--navy);
+    }
+
+    /* 6. Action Bar */
+    .action-bar {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-md);
+    }
+    .action-copy h3 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .action-copy p {
+      font-size: 13px;
+      color: #CBD5E1;
+      margin-top: 2px;
+    }
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--emerald-bright);
+      color: #022C22;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
+    }
+    .btn-primary:hover {
+      background: #34D399;
+      transform: translateY(-1px);
+    }
+    .btn-outline {
+      background: transparent;
+      color: #FFFFFF;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+    }
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: #FFFFFF;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 18px 20px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--slate-light);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 560px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      animation: modalIn 0.18s ease-out;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .modal-animate {
-      animation: modalFadeIn 0.22s ease-out forwards;
+    .modal-head {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 20px 24px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .modal-head h3 {
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .modal-head p {
+      font-size: 12.5px;
+      color: #94A3B8;
+      margin-top: 3px;
+    }
+    .modal-close {
+      background: rgba(255, 255, 255, 0.12);
+      border: none;
+      color: #FFFFFF;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+    .modal-body {
+      padding: 22px 24px;
+    }
+    .modal-stats-pill {
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      color: #065F46;
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .slot-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .slot-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--navy);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .slot-btn:hover {
+      border-color: var(--sky);
+      color: var(--sky);
+    }
+    .slot-btn.active {
+      background: var(--sky);
+      color: #FFFFFF;
+      border-color: var(--sky);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .form-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13.5px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      outline: none;
+    }
+    .form-input:focus {
+      border-color: var(--sky);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+    }
+    .modal-confirm {
+      display: none;
+      text-align: center;
+      padding: 16px 6px;
+    }
+    .modal-confirm.open {
+      display: block;
+    }
+    .confirm-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--emerald-bg);
+      border: 2px solid var(--emerald-bright);
+      color: var(--emerald);
+      font-size: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
     }
 
-    @keyframes toastSlide {
-      from { opacity: 0; transform: translateY(16px); }
-      to { opacity: 1; transform: translateY(0); }
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 1100;
     }
-    .toast-animate {
-      animation: toastSlide 0.25s ease-out forwards;
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .inputs-card {
+        position: static;
+      }
+    }
+    @media (max-width: 680px) {
+      .snapshot-grid {
+        grid-template-columns: 1fr;
+      }
+      .slot-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .hero-savings {
+        padding: 22px 20px;
+      }
+      .action-bar {
+        padding: 18px 20px;
+      }
+      .action-buttons {
+        width: 100%;
+      }
+      .action-buttons .btn {
+        flex: 1;
+        justify-content: center;
+      }
     }
   </style>
 </head>
-<body class="antialiased min-h-screen flex flex-col">
+<body>
 
-  <!-- ===================================================================== -->
-  <!-- TOP EXECUTIVE HEADER BANNER                                           -->
-  <!-- ===================================================================== -->
-  <header class="bg-[#0F172A] text-white border-b border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-      <!-- Top Badges Row -->
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold tracking-wide uppercase bg-slate-800 text-slate-300 border border-slate-700">
-            <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-            Free Marketing Lead Magnet Demo — Not an AgilePoint Product Feature
-          </span>
-          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30">
-            Pricing data updated Dec 2026
-          </span>
-        </div>
-        <button
-          id="openModalHeaderBtn"
-          type="button"
-          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-sky-500 hover:bg-sky-400 text-white transition-colors cursor-pointer"
-        >
-          Book Architecture Chat
-        </button>
-      </div>
+  <!-- Slim Top Announcement Bar -->
+  <div class="top-bar">
+    <strong>AgilePoint NX v10</strong>
+    <span class="dot">•</span>
+    Vendor-Neutral AI Control Tower Savings Estimator
+  </div>
 
-      <!-- Main Title & Subtitle -->
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
-        <div class="max-w-3xl">
-          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
-            The AI Lock-In Cost Calculator
-          </h1>
-          <p class="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed">
-            Calculate what switching AI providers really costs in engineering rebuild time — before a pricing hike forces your hand.
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <div class="brand-tag">
+            <span>Basis Vector • AgilePoint Marketing Tool</span>
+          </div>
+          <h1>AI Lock-In Cost-Savings Calculator</h1>
+          <p class="subtitle">
+            See how much you save switching AI models centrally vs. rebuilding every app separately
           </p>
         </div>
+      </div>
 
-        <!-- Quick Scenario Preset Chips -->
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mr-1">Presets:</span>
-          <button type="button" data-preset="startup" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors cursor-pointer">
-            Startup: 4 Apps
-          </button>
-          <button type="button" data-preset="midmarket" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-500/40 hover:bg-sky-500/30 transition-colors cursor-pointer">
-            Mid-Market VP Eng: 12 Apps
-          </button>
-          <button type="button" data-preset="enterprise" class="preset-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors cursor-pointer">
-            Enterprise: 25 Apps
-          </button>
-        </div>
+      <!-- Quick Scenario Presets -->
+      <div class="presets-row" role="group" aria-label="Scenario presets">
+        <span class="presets-label">Quick Scenarios:</span>
+        <button type="button" class="preset-btn" data-preset="startup">Startup (4 Apps)</button>
+        <button type="button" class="preset-btn active" data-preset="midmarket">Mid-Market (10 Apps)</button>
+        <button type="button" class="preset-btn" data-preset="growth">Growth (12 Apps)</button>
+        <button type="button" class="preset-btn" data-preset="enterprise">Enterprise (25 Apps)</button>
       </div>
     </div>
   </header>
 
-  <!-- ===================================================================== -->
-  <!-- MAIN 2-COLUMN WORKSPACE                                               -->
-  <!-- ===================================================================== -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+  <!-- Main Content Grid -->
+  <main class="container">
+    <div class="main-grid">
 
-      <!-- ================================================================= -->
-      <!-- LEFT PANEL: INTERACTIVE INPUTS (5 columns on desktop)             -->
-      <!-- ================================================================= -->
-      <section class="lg:col-span-5 space-y-5">
+      <!-- Left Column: Interactive Controls -->
+      <aside class="card inputs-card" aria-label="Calculator inputs">
+        <div class="panel-title">
+          <span>Your AI Stack Inputs</span>
+          <button type="button" class="reset-link" id="resetBtn">Reset default</button>
+        </div>
 
-        <!-- Card 1: Stack & Team Parameters -->
-        <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-6">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-            <h2 class="text-sm font-bold text-[#0F172A] uppercase tracking-wider">1. Engineering Stack Inputs</h2>
-            <button id="resetBtn" type="button" class="text-xs font-medium text-sky-600 hover:text-sky-700 cursor-pointer">
-              Reset Defaults
+        <!-- Number of AI Apps -->
+        <div class="control-group">
+          <div class="control-header">
+            <label for="appsSlider" class="control-label">Number of AI Apps</label>
+            <span class="control-value tabular" id="appsVal">10 apps</span>
+          </div>
+          <input type="range" id="appsSlider" min="1" max="50" step="1" value="10" />
+          <div class="range-ticks"><span>1</span><span>25</span><span>50</span></div>
+        </div>
+
+        <!-- Engineers Assigned -->
+        <div class="control-group">
+          <div class="control-header">
+            <label for="teamSlider" class="control-label">Engineers Assigned</label>
+            <span class="control-value tabular" id="teamVal">3 engineers</span>
+          </div>
+          <input type="range" id="teamSlider" min="1" max="15" step="1" value="3" />
+          <div class="range-ticks"><span>1</span><span>8</span><span>15</span></div>
+          <div class="control-hint">Used to estimate Time-to-Switch (40 hrs/week per engineer)</div>
+        </div>
+
+        <!-- Blended Hourly Engineering Rate -->
+        <div class="control-group">
+          <div class="control-header">
+            <label for="rateSlider" class="control-label">Blended Hourly Engineering Rate</label>
+            <span class="control-value tabular" id="rateVal">$125 / hr</span>
+          </div>
+          <input type="range" id="rateSlider" min="60" max="220" step="5" value="125" />
+          <div class="range-ticks"><span>$60</span><span>$140</span><span>$220</span></div>
+        </div>
+
+        <!-- Rebuild Complexity -->
+        <div class="control-group">
+          <div class="control-header">
+            <span class="control-label">Rebuild Complexity (Without AgilePoint)</span>
+          </div>
+          <div class="option-stack" id="complexityGroup">
+            <button type="button" class="option-card" data-complexity="light">
+              <span>
+                <span class="option-title">Light</span>
+                <span class="option-sub">Simple prompt wrappers &amp; API calls</span>
+              </span>
+              <span class="option-badge tabular">60 hrs/app</span>
             </button>
-          </div>
-
-          <!-- Input 1: Production AI Apps -->
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <label for="appsInput" class="text-sm font-semibold text-slate-800">
-                Production AI Apps / Workflows
-              </label>
-              <div class="flex items-center gap-1.5">
-                <input
-                  id="appsInput"
-                  type="number"
-                  min="1"
-                  max="50"
-                  value="12"
-                  class="w-16 text-right font-bold tabular-nums text-sm px-2 py-1 rounded-lg border border-slate-300 focus:border-sky-500 focus:ring-1 focus:ring-sky-500 outline-none"
-                />
-                <span class="text-xs text-slate-500">apps</span>
-              </div>
-            </div>
-            <input id="appsSlider" type="range" min="1" max="50" value="12" />
-            <div class="flex justify-between text-[11px] text-slate-400 tabular-nums">
-              <span>1 app</span>
-              <span>25 apps</span>
-              <span>50 apps</span>
-            </div>
-          </div>
-
-          <!-- Input 2: Engineering Team Size -->
-          <div class="space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <label for="teamInput" class="text-sm font-semibold text-slate-800">
-                AI Engineering Team Size
-              </label>
-              <div class="flex items-center gap-1.5">
-                <input
-                  id="teamInput"
-                  type="number"
-                  min="1"
-                  max="30"
-                  value="5"
-                  class="w-16 text-right font-bold tabular-nums text-sm px-2 py-1 rounded-lg border border-slate-300 focus:border-sky-500 focus:ring-1 focus:ring-sky-500 outline-none"
-                />
-                <span class="text-xs text-slate-500">eng.</span>
-              </div>
-            </div>
-            <input id="teamSlider" type="range" min="1" max="30" value="5" />
-            <div class="flex justify-between text-[11px] text-slate-400 tabular-nums">
-              <span>1 engineer</span>
-              <span>15 engineers</span>
-              <span>30 engineers</span>
-            </div>
-          </div>
-
-          <!-- Input 3: Integration Complexity (Segmented Pills) -->
-          <div class="space-y-2">
-            <label class="block text-sm font-semibold text-slate-800">
-              Integration Complexity
-            </label>
-            <div class="grid grid-cols-1 gap-2" id="complexityGroup">
-              <button
-                type="button"
-                data-complexity="simple"
-                class="complexity-pill text-left px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:border-slate-300 transition-all cursor-pointer flex items-center justify-between"
-              >
-                <div>
-                  <div class="text-xs font-bold text-slate-800">Simple Prompt Wrappers</div>
-                  <div class="text-[11px] text-slate-500">35 refactor + 10 evals + 5 compliance hrs</div>
-                </div>
-                <span class="text-xs font-bold tabular-nums text-slate-600 bg-white px-2 py-1 rounded-md border border-slate-200">50 hrs/app</span>
-              </button>
-
-              <button
-                type="button"
-                data-complexity="rag"
-                class="complexity-pill text-left px-3.5 py-2.5 rounded-xl border-2 border-sky-500 bg-sky-50/70 transition-all cursor-pointer flex items-center justify-between"
-              >
-                <div>
-                  <div class="text-xs font-bold text-[#0F172A]">RAG &amp; Structured Outputs</div>
-                  <div class="text-[11px] text-sky-700">60 refactor + 25 evals + 15 compliance hrs</div>
-                </div>
-                <span class="text-xs font-bold tabular-nums text-sky-700 bg-white px-2 py-1 rounded-md border border-sky-200">100 hrs/app</span>
-              </button>
-
-              <button
-                type="button"
-                data-complexity="multiagent"
-                class="complexity-pill text-left px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:border-slate-300 transition-all cursor-pointer flex items-center justify-between"
-              >
-                <div>
-                  <div class="text-xs font-bold text-slate-800">Multi-Agent &amp; ERP Tools</div>
-                  <div class="text-[11px] text-slate-500">85 refactor + 35 evals + 30 compliance hrs</div>
-                </div>
-                <span class="text-xs font-bold tabular-nums text-slate-600 bg-white px-2 py-1 rounded-md border border-slate-200">150 hrs/app</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Input 4: Engineering Rate Benchmark Dropdown -->
-          <div class="space-y-2">
-            <label for="rateSelect" class="block text-sm font-semibold text-slate-800">
-              Engineering Rate Benchmark (Dec 2026)
-            </label>
-            <select
-              id="rateSelect"
-              class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm text-slate-800 font-medium focus:border-sky-500 focus:ring-1 focus:ring-sky-500 outline-none"
-            >
-              <option value="125" selected>US All-Levels Median ($125/hr — ~$258K/yr Levels.fyi)</option>
-              <option value="95">US Mid-Level / Non-Metro ($95/hr blended)</option>
-              <option value="180">US Senior / AI-Native Tier ($180/hr — ~$381K/yr L3)</option>
-              <option value="60">Global / Contract Rate ($60/hr — Q3 2026 Lemon.io)</option>
-              <option value="custom">Custom Hourly Rate ($/hr)...</option>
-            </select>
-            <div id="customRateWrapper" class="hidden pt-1 flex items-center gap-2">
-              <span class="text-xs text-slate-600 font-medium">Custom rate:</span>
-              <div class="relative flex items-center">
-                <span class="absolute left-2.5 text-slate-400 text-xs">$</span>
-                <input
-                  id="customRateInput"
-                  type="number"
-                  min="20"
-                  max="500"
-                  value="140"
-                  class="w-24 pl-6 pr-2 py-1.5 rounded-lg border border-slate-300 text-sm font-bold tabular-nums outline-none focus:border-sky-500"
-                />
-              </div>
-              <span class="text-xs text-slate-500">/ hour</span>
-            </div>
+            <button type="button" class="option-card active" data-complexity="standard">
+              <span>
+                <span class="option-title">Standard</span>
+                <span class="option-sub">Production workflows (56% / 24% / 20%)</span>
+              </span>
+              <span class="option-badge tabular">100 hrs/app</span>
+            </button>
+            <button type="button" class="option-card" data-complexity="heavy">
+              <span>
+                <span class="option-title">Regulated / Heavy</span>
+                <span class="option-sub">ERP integrations &amp; strict audit trails</span>
+              </span>
+              <span class="option-badge tabular">150 hrs/app</span>
+            </button>
           </div>
         </div>
 
-        <!-- Card 2: Model Price Shock Comparison (Token Bill Impact) -->
-        <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-            <div>
-              <h2 class="text-sm font-bold text-[#0F172A] uppercase tracking-wider">2. Compare Model Price Shock</h2>
-              <p class="text-[11px] text-slate-500">Optional Token Bill Impact (Dec 2026 USD / 1M tokens)</p>
-            </div>
-            <!-- Simulate Price Hike Toggle -->
-            <button
-              id="priceHikeToggle"
-              type="button"
-              aria-pressed="false"
-              class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 transition-colors cursor-pointer"
-            >
-              Simulate Price Hike (+50%)
+        <!-- AgilePoint Connection Mode -->
+        <div class="control-group">
+          <div class="control-header">
+            <span class="control-label">AgilePoint Connection Mode</span>
+          </div>
+          <div class="option-stack" id="modeGroup">
+            <button type="button" class="option-card active" data-mode="neutral">
+              <span>
+                <span class="option-title">Vendor-Neutral (REST / OpenAI-Compatible)</span>
+                <span class="option-sub">8h central swap + 6h/app smoke test + 12h rollout</span>
+              </span>
+              <span class="option-badge">Default</span>
+            </button>
+            <button type="button" class="option-card" data-mode="native">
+              <span>
+                <span class="option-title">Native Connector Blocks</span>
+                <span class="option-sub">8h coord. + 12h/app block swap + 12h rollout</span>
+              </span>
+              <span class="option-badge">Per-App Block</span>
             </button>
           </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label for="currentModelSelect" class="block text-xs font-semibold text-slate-700 mb-1">Current Model</label>
-              <select id="currentModelSelect" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-xs font-medium text-slate-800 bg-white focus:border-sky-500 outline-none"></select>
-            </div>
-            <div>
-              <label for="targetModelSelect" class="block text-xs font-semibold text-slate-700 mb-1">Target Model</label>
-              <select id="targetModelSelect" class="w-full px-2.5 py-2 rounded-lg border border-slate-300 text-xs font-medium text-slate-800 bg-white focus:border-sky-500 outline-none"></select>
-            </div>
-          </div>
-
-          <!-- Monthly Tokens per App -->
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between">
-              <label for="tokensSlider" class="text-xs font-semibold text-slate-700">Monthly Tokens per App</label>
-              <span id="tokensValueLabel" class="text-xs font-bold tabular-nums text-sky-700 bg-sky-50 px-2 py-0.5 rounded border border-sky-200">20M / app</span>
-            </div>
-            <input id="tokensSlider" type="range" min="1" max="500" value="20" />
-            <div class="flex items-center justify-between text-[11px] text-slate-500 pt-1">
-              <span>Token split:</span>
-              <div class="flex items-center gap-1" id="ratioGroup">
-                <button type="button" data-ratio="80" class="ratio-btn px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-800 text-white cursor-pointer">80/20 In/Out</button>
-                <button type="button" data-ratio="70" class="ratio-btn px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">70/30</button>
-                <button type="button" data-ratio="50" class="ratio-btn px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer">50/50</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Gemini 3.8 Flash Warning Note (shown dynamically when selected) -->
-          <div id="geminiFlashWarning" class="hidden p-2.5 rounded-lg bg-red-50 border border-red-200 text-[11px] text-red-800 leading-snug">
-            <strong>Heads up:</strong> Gemini 3.8 Flash API pricing ($0.75 / $3.75) is scheduled to double on <strong>Jan 1, 2027</strong>.
-          </div>
         </div>
-      </section>
 
-      <!-- ================================================================= -->
-      <!-- RIGHT PANEL: REAL-TIME EXECUTIVE RISK REPORT (7 cols on desktop)  -->
-      <!-- ================================================================= -->
-      <section class="lg:col-span-7 space-y-5">
-
-        <!-- 1. Hero Risk Callout Card -->
-        <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Executive Lock-In Risk Report</span>
-            <span id="riskBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-700 border border-red-200">
-              <span class="w-2 h-2 rounded-full bg-red-500"></span>
-              High / Budget Shock Risk
+        <!-- Optional Vendor Price-Hike Exposure Toggle -->
+        <div class="toggle-box">
+          <label class="toggle-row" for="hikeToggle">
+            <span class="toggle-text">
+              <strong>Include Annual Vendor Price-Hike Exposure</strong>
+              <span>Model cost overrun while locked into a vendor</span>
             </span>
+            <span class="switch">
+              <input type="checkbox" id="hikeToggle" />
+              <span class="slider-switch"></span>
+            </span>
+          </label>
+
+          <div class="hike-sliders" id="hikeSliders">
+            <div class="control-group" style="margin-bottom: 14px;">
+              <div class="control-header">
+                <label for="apiSpendSlider" class="control-label">Current Monthly AI API Spend</label>
+                <span class="control-value tabular" id="apiSpendVal">$5,000 / mo</span>
+              </div>
+              <input type="range" id="apiSpendSlider" min="1000" max="100000" step="1000" value="5000" />
+            </div>
+            <div class="control-group" style="margin-bottom: 0;">
+              <div class="control-header">
+                <label for="hikePctSlider" class="control-label">Hypothetical Vendor Price Hike</label>
+                <span class="control-value tabular" id="hikePctVal">50%</span>
+              </div>
+              <input type="range" id="hikePctSlider" min="10" max="100" step="5" value="50" />
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Column: Savings-First Results -->
+      <section class="results-col" aria-live="polite">
+
+        <!-- 1. Hero Savings Banner -->
+        <div class="hero-savings">
+          <div class="hero-eyebrow">Estimated Client Savings With AgilePoint</div>
+          <div class="hero-amount tabular" id="heroSavings">You Save $115,000</div>
+          <div class="hero-pills">
+            <span class="hero-pill tabular" id="heroPctPill">92% Lower Switching Cost</span>
+            <span class="hero-pill tabular" id="heroHrsPill">920 Engineering Hours Saved</span>
+            <span class="hero-pill tabular" id="heroWksPill">7.7 Weeks Faster</span>
+          </div>
+          <p class="hero-summary" id="heroSentence">
+            Instead of spending <strong>$125,000</strong> switching models separately across <strong>10 apps</strong>, switching through AgilePoint costs an estimated <strong>$10,000</strong>—keeping <strong>$115,000</strong> in your budget.
+          </p>
+        </div>
+
+        <!-- 2. Three-Column Executive Snapshot Cards -->
+        <div class="snapshot-grid">
+          <div class="snap-card without">
+            <div class="snap-label">Without AgilePoint</div>
+            <div class="snap-value tabular" id="snapWithoutVal">$125,000</div>
+            <div class="snap-meta tabular" id="snapWithoutMeta">Switch each app separately • 1,000 hrs • 8.3 wks</div>
+          </div>
+          <div class="snap-card with">
+            <div class="snap-label">With AgilePoint</div>
+            <div class="snap-value tabular" id="snapWithVal">$10,000</div>
+            <div class="snap-meta tabular" id="snapWithMeta">AI Control Tower swap • 80 hrs • 0.7 wks</div>
+          </div>
+          <div class="snap-card savings">
+            <div class="snap-label">Your Total Savings</div>
+            <div class="snap-value tabular" id="snapSavingsVal">$115,000</div>
+            <div class="snap-meta tabular" id="snapSavingsMeta">92% saved • 920 hrs reclaimed</div>
+          </div>
+        </div>
+
+        <!-- 3. Horizontal Comparison Chart -->
+        <div class="card chart-card">
+          <div class="section-heading">Side-by-Side Switching Cost Comparison</div>
+          <div class="section-sub">Visualizing the immediate budget gap between rebuilding every app separately vs. swapping through AgilePoint.</div>
+
+          <div class="bar-row">
+            <div class="bar-label-row">
+              <span style="color: var(--rose);">Without AgilePoint (Switch Models Separately)</span>
+              <span class="tabular" style="color: var(--rose);" id="barWithoutLabel">$125,000 • 1,000 hrs</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill rose tabular" id="barWithoutFill" style="width: 100%;">
+                Full Per-App Rebuild
+              </div>
+            </div>
           </div>
 
-          <!-- Prominent Dynamic Headline -->
-          <div class="bg-[#0F172A] rounded-xl p-5 sm:p-6 text-white">
-            <p class="text-lg sm:text-2xl font-bold leading-snug tracking-tight">
-              Switching AI providers later will cost you
-              <span id="heroCostDisplay" class="text-red-400 tabular-nums font-extrabold underline decoration-red-400/40 underline-offset-4">$157,500+</span>
-              in engineering rebuild time.
-            </p>
-            <p id="formulaBreakdownText" class="mt-2.5 text-xs text-slate-400 tabular-nums font-medium">
-              Formula: (12 apps &times; 100 hrs = 1,200 hrs) + (5 eng. &times; 12 hrs coord. = 60 hrs) = 1,260 hrs &times; $125/hr
-            </p>
-          </div>
-
-          <!-- 3 Crisp KPI Mini-Cards -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-              <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Estimated Rebuild Cost</div>
-              <div id="kpiCost" class="mt-1 text-2xl font-extrabold text-[#0F172A] tabular-nums">$157,500</div>
-              <div id="kpiHours" class="text-[11px] text-slate-500 tabular-nums mt-0.5">1,260 total eng. hours</div>
+          <div class="bar-row">
+            <div class="bar-label-row">
+              <span style="color: var(--sky);">With AgilePoint (AI Control Tower Swap)</span>
+              <span class="tabular" style="color: var(--emerald);" id="barWithLabel">$10,000 • 80 hrs (Save $115,000)</span>
             </div>
-
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-              <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">Frozen Roadmap Time</div>
-              <div id="kpiWeeks" class="mt-1 text-2xl font-extrabold text-[#0F172A] tabular-nums">~8.4 wks</div>
-              <div class="text-[11px] text-slate-500 mt-0.5">At 75% net sprint allocation</div>
-            </div>
-
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-              <div class="text-[11px] font-semibold uppercase tracking-wide text-slate-500">12-Mo API Spend Delta</div>
-              <div id="kpiApiDelta" class="mt-1 text-2xl font-extrabold text-emerald-600 tabular-nums">-$2,592</div>
-              <div id="kpiApiSub" class="text-[11px] text-slate-500 tabular-nums mt-0.5">Target vs. Current model</div>
+            <div class="bar-track">
+              <div class="bar-fill sky" id="barWithFill" style="width: 8%;"></div>
+              <div class="savings-gap-box tabular" id="barSavingsGap">$115,000 Saved (92%)</div>
             </div>
           </div>
         </div>
 
-        <!-- 2. Interactive SVG Horizontal Stacked Bar Cost Breakdown -->
-        <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h3 class="text-sm font-bold text-[#0F172A]">Where the Rebuild Budget Actually Goes</h3>
-            <span id="barTotalLabel" class="text-xs font-bold tabular-nums text-slate-600">Total: $157,500</span>
+        <!-- 4. Side-by-Side Line-Item Breakdown Table -->
+        <div class="card table-card">
+          <div class="table-card-header">
+            <div class="section-heading" id="tableHeading">Where the $115,000 Savings Come From</div>
+            <div class="section-sub" style="margin-bottom: 0;">Line-by-line engineering effort comparison at <strong id="tableRateLabel">$125/hr</strong> blended rate.</div>
           </div>
-
-          <!-- Responsive Inline SVG Stacked Bar -->
-          <div class="w-full h-7 rounded-lg overflow-hidden flex bg-slate-100 border border-slate-200">
-            <div id="segRefactor" class="smooth-width bg-[#0F172A] h-full" style="width: 57%;" title="Prompt & API Code Refactoring"></div>
-            <div id="segEvals" class="smooth-width bg-[#0EA5E9] h-full" style="width: 24%;" title="Evals & Regression Testing"></div>
-            <div id="segCompliance" class="smooth-width bg-[#F59E0B] h-full" style="width: 14%;" title="Security / Governance Re-Approval"></div>
-            <div id="segCoord" class="smooth-width bg-[#EF4444] h-full" style="width: 5%;" title="Team Coordination Overhead"></div>
-          </div>
-
-          <!-- Legend Grid -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
-            <div class="space-y-0.5">
-              <div class="flex items-center gap-1.5 text-[11px] font-medium text-slate-600">
-                <span class="w-2.5 h-2.5 rounded-sm bg-[#0F172A] shrink-0"></span>
-                <span>Code Refactor</span>
-              </div>
-              <div id="legRefactor" class="text-sm font-bold tabular-nums text-[#0F172A]">$90,000</div>
-              <div id="pctRefactor" class="text-[11px] text-slate-400 tabular-nums">57%</div>
-            </div>
-
-            <div class="space-y-0.5">
-              <div class="flex items-center gap-1.5 text-[11px] font-medium text-slate-600">
-                <span class="w-2.5 h-2.5 rounded-sm bg-[#0EA5E9] shrink-0"></span>
-                <span>Evals &amp; QA</span>
-              </div>
-              <div id="legEvals" class="text-sm font-bold tabular-nums text-[#0F172A]">$37,500</div>
-              <div id="pctEvals" class="text-[11px] text-slate-400 tabular-nums">24%</div>
-            </div>
-
-            <div class="space-y-0.5">
-              <div class="flex items-center gap-1.5 text-[11px] font-medium text-slate-600">
-                <span class="w-2.5 h-2.5 rounded-sm bg-[#F59E0B] shrink-0"></span>
-                <span>Re-Approval</span>
-              </div>
-              <div id="legCompliance" class="text-sm font-bold tabular-nums text-[#0F172A]">$22,500</div>
-              <div id="pctCompliance" class="text-[11px] text-slate-400 tabular-nums">14%</div>
-            </div>
-
-            <div class="space-y-0.5">
-              <div class="flex items-center gap-1.5 text-[11px] font-medium text-slate-600">
-                <span class="w-2.5 h-2.5 rounded-sm bg-[#EF4444] shrink-0"></span>
-                <span>Coordination</span>
-              </div>
-              <div id="legCoord" class="text-sm font-bold tabular-nums text-[#0F172A]">$7,500</div>
-              <div id="pctCoord" class="text-[11px] text-slate-400 tabular-nums">5%</div>
-            </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Cost / Effort Category</th>
+                  <th class="num col-without">Without AgilePoint</th>
+                  <th class="num col-with">With AgilePoint</th>
+                  <th class="num col-save">You Save</th>
+                </tr>
+              </thead>
+              <tbody id="breakdownBody"></tbody>
+              <tfoot>
+                <tr>
+                  <td>
+                    Total Switching Impact
+                    <span class="hrs-sub" id="footTimeSummary">Time to switch: 8.3 wks vs. 0.7 wks (~3.3 days)</span>
+                  </td>
+                  <td class="num tabular" id="footWithout">$125,000<span class="hrs-sub">1,000 hrs</span></td>
+                  <td class="num tabular" id="footWith">$10,000<span class="hrs-sub">80 hrs</span></td>
+                  <td class="num tabular total-save" id="footSave">$115,000<span class="hrs-sub" style="color: #A7F3D0;">92% saved • 920 hrs</span></td>
+                </tr>
+              </tfoot>
+            </table>
           </div>
         </div>
 
-        <!-- 3. Real-World Side-by-Side Comparison Card -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="bg-red-50/60 border border-red-200 rounded-2xl p-5 space-y-2.5">
-            <div class="text-xs font-bold uppercase tracking-wider text-red-700">Direct Hard-Coded APIs</div>
-            <h4 class="text-sm font-bold text-[#0F172A]">Current Lock-In Risk</h4>
-            <ul class="text-xs text-slate-700 space-y-1.5 leading-relaxed">
-              <li id="compareDirectCost">&bull; Rebuilding <strong>12 apps</strong> costs <strong>$157,500</strong></li>
-              <li id="compareDirectWeeks">&bull; <strong>~8.4 weeks</strong> of frozen product roadmap</li>
-              <li>&bull; Manual security &amp; prompt re-audits per app</li>
-              <li>&bull; Zero leverage during vendor renewal hikes</li>
-            </ul>
-          </div>
-
-          <div class="bg-emerald-50/60 border border-emerald-200 rounded-2xl p-5 space-y-2.5">
-            <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">AgilePoint NX v10</div>
-            <h4 class="text-sm font-bold text-[#0F172A]">AI Control Tower Layer</h4>
-            <ul class="text-xs text-slate-700 space-y-1.5 leading-relaxed">
-              <li>&bull; Hot-swap OpenAI, Claude, Gemini &amp; local LLMs</li>
-              <li>&bull; <strong>Zero workflow rebuilding</strong> or downtime</li>
-              <li>&bull; Centralized audit trails &amp; policy guardrails</li>
-              <li>&bull; Model-agnostic pricing negotiation leverage</li>
-            </ul>
-          </div>
+        <!-- 5. Honest Architecture Note + Disclaimer -->
+        <div class="disclaimer-box">
+          <strong>Transparency Note:</strong> Standalone marketing estimate (not a built-in AgilePoint feature). Reflects illustrative engineering, QA, and compliance switching effort only; excludes AgilePoint NX licensing fees. Under vendor-neutral REST / OpenAI-compatible setup, models swap centrally without rebuilding apps.
         </div>
 
-        <!-- 4. High-Converting Lead Magnet CTA Banner -->
-        <div class="bg-[#0F172A] text-white rounded-2xl p-5 sm:p-6 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="space-y-1">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-sky-400">Next Step</div>
-            <h3 id="ctaHeadline" class="text-base sm:text-lg font-bold text-white leading-snug">
-              Your stack carries high AI lock-in exposure. Want to make your AI stack model-independent?
-            </h3>
+        <!-- 6. Action Bar / Conversion CTAs -->
+        <div class="action-bar">
+          <div class="action-copy">
+            <h3 id="ctaTitle">Ready to protect $115,000 in engineering budget?</h3>
+            <p>Walk through your exact AI Control Tower architecture with an AgilePoint specialist.</p>
           </div>
-          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-            <button
-              id="copySummaryBtn"
-              type="button"
-              class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition-colors cursor-pointer"
-            >
-              Copy Summary
+          <div class="action-buttons">
+            <button type="button" class="btn btn-outline" id="copyBtn">
+              Copy Executive Summary
             </button>
-            <button
-              id="openModalCtaBtn"
-              type="button"
-              class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-xs sm:text-sm font-bold text-white shadow-lg shadow-sky-500/25 transition-all cursor-pointer"
-            >
+            <button type="button" class="btn btn-primary" id="bookBtn">
               Book a 15-Minute Architecture Chat
             </button>
           </div>
         </div>
+
       </section>
     </div>
-
-    <!-- =================================================================== -->
-    <!-- BOTTOM SECTION: COLLAPSIBLE DEC 2026 API PRICING REFERENCE TABLE    -->
-    <!-- =================================================================== -->
-    <section class="mt-8 bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
-      <button
-        id="togglePricingBtn"
-        type="button"
-        aria-expanded="false"
-        class="w-full px-5 sm:px-6 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition-colors cursor-pointer"
-      >
-        <div>
-          <h2 class="text-sm font-bold text-[#0F172A]">Dec 2026 Verified API Pricing Reference Table (12 Models)</h2>
-          <p class="text-xs text-slate-500 mt-0.5">OpenAI, Anthropic Claude, and Google Gemini standard short-context rates (USD per 1M tokens)</p>
-        </div>
-        <span id="togglePricingIcon" class="text-xs font-semibold text-sky-600 bg-sky-50 px-3 py-1.5 rounded-lg border border-sky-200 shrink-0">
-          Show Table &darr;
-        </span>
-      </button>
-
-      <div id="pricingTableWrapper" class="hidden border-t border-slate-200">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase tracking-wider text-[11px]">
-                <th class="px-5 py-3 font-bold">Provider</th>
-                <th class="px-5 py-3 font-bold">Model</th>
-                <th class="px-5 py-3 font-bold text-right">Input ($/1M)</th>
-                <th class="px-5 py-3 font-bold text-right">Output ($/1M)</th>
-                <th class="px-5 py-3 font-bold">Notes</th>
-              </tr>
-            </thead>
-            <tbody id="pricingTableBody" class="divide-y divide-slate-100 text-slate-700"></tbody>
-          </table>
-        </div>
-        <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 text-[11px] text-slate-500">
-          Standard short-context API pricing checked Dec 2026 (official docs / public trackers). Compensation benchmarks per Levels.fyi (Dec 2026) &amp; Lemon.io (Q3 2026). Rebuild hours are illustrative planning estimates.
-        </div>
-      </div>
-    </section>
   </main>
 
-  <!-- ===================================================================== -->
-  <!-- INTERACTIVE CALENDLY-STYLE BOOKING MODAL                              -->
-  <!-- ===================================================================== -->
-  <div id="bookingModal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 modal-animate relative">
-      <button
-        id="closeModalBtn"
-        type="button"
-        aria-label="Close modal"
-        class="absolute top-4 right-4 w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center font-bold cursor-pointer z-10"
-      >
-        &times;
-      </button>
+  <footer class="footer">
+    Basis Vector • AgilePoint NX v10 Online Marketing Prototype • Client-side estimation tool (zero data leaves your browser)
+  </footer>
 
-      <!-- Booking Form View -->
-      <div id="modalFormView" class="grid grid-cols-1 md:grid-cols-12">
-        <div class="md:col-span-5 bg-[#0F172A] text-white p-6 flex flex-col justify-between">
-          <div>
-            <span class="inline-block px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-sky-500/20 text-sky-300 border border-sky-500/30 mb-3">
-              AgilePoint NX v10
-            </span>
-            <h3 class="text-lg font-bold leading-snug">15-Minute Architecture Chat</h3>
-            <p class="text-xs text-slate-300 mt-2 leading-relaxed">
-              Review your calculated lock-in risk with a Solutions Architect and see how the AI Control Tower hot-swaps models with zero rebuild time.
-            </p>
-            <div class="mt-5 p-3 rounded-xl bg-slate-800/80 border border-slate-700 text-xs space-y-1">
-              <div class="text-slate-400 text-[10px] uppercase font-bold tracking-wider">Auto-Attached Summary</div>
-              <div id="modalRiskSummary" class="text-sky-300 font-bold tabular-nums">$157,500 rebuild risk &bull; 12 apps</div>
-            </div>
-          </div>
-          <div class="mt-6 text-[11px] text-slate-500">Demo scheduler — no email is actually sent.</div>
+  <!-- Interactive Calendly-Style Booking Modal -->
+  <div class="modal-backdrop" id="bookingModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h3 id="modalTitle">Book a 15-Minute Architecture Chat</h3>
+          <p>See how AgilePoint NX v10 swaps AI models centrally without rebuilding apps.</p>
         </div>
-
-        <form id="bookingForm" class="md:col-span-7 p-6 space-y-4">
-          <div>
-            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Pick a Day</label>
-            <div id="modalDates" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
-          </div>
-          <div>
-            <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Pick a Time</label>
-            <div id="modalTimes" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              <button type="button" data-time="10:00 AM" class="mtime-btn px-2 py-1.5 rounded-lg text-xs font-semibold border border-sky-500 bg-sky-50 text-sky-700 cursor-pointer">10:00 AM</button>
-              <button type="button" data-time="11:30 AM" class="mtime-btn px-2 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 cursor-pointer">11:30 AM</button>
-              <button type="button" data-time="2:00 PM" class="mtime-btn px-2 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 cursor-pointer">2:00 PM</button>
-              <button type="button" data-time="4:00 PM" class="mtime-btn px-2 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 cursor-pointer">4:00 PM</button>
-            </div>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label for="bookName" class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
-              <input id="bookName" type="text" required placeholder="Jordan Lee" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs outline-none focus:border-sky-500" />
-            </div>
-            <div>
-              <label for="bookEmail" class="block text-xs font-semibold text-slate-700 mb-1">Work Email *</label>
-              <input id="bookEmail" type="email" required placeholder="jordan@company.com" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs outline-none focus:border-sky-500" />
-            </div>
-          </div>
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-bold text-sm shadow-md shadow-sky-500/20 cursor-pointer">
-            Confirm 15-Minute Chat
-          </button>
-        </form>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close modal">&times;</button>
       </div>
+      <div class="modal-body">
+        <div id="modalFormWrap">
+          <div class="modal-stats-pill tabular" id="modalStatsPill">
+            Attached estimate: $115,000 savings across 10 apps (92% lower switching cost)
+          </div>
 
-      <!-- Confirmation View -->
-      <div id="modalConfirmView" class="hidden p-8 text-center space-y-4">
-        <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-xl font-bold">
-          &#10003;
+          <form id="bookingForm">
+            <label class="form-label">Select a preferred time slot</label>
+            <div class="slot-grid" id="slotGrid">
+              <button type="button" class="slot-btn active" data-slot="Tomorrow, 10:00 AM">Tomorrow, 10:00 AM</button>
+              <button type="button" class="slot-btn" data-slot="Tomorrow, 2:00 PM">Tomorrow, 2:00 PM</button>
+              <button type="button" class="slot-btn" data-slot="Thu, 11:00 AM">Thu, 11:00 AM</button>
+              <button type="button" class="slot-btn" data-slot="Thu, 3:30 PM">Thu, 3:30 PM</button>
+              <button type="button" class="slot-btn" data-slot="Fri, 10:30 AM">Fri, 10:30 AM</button>
+              <button type="button" class="slot-btn" data-slot="Fri, 1:30 PM">Fri, 1:30 PM</button>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <label class="form-label" for="leadName">Your Name</label>
+                <input type="text" id="leadName" class="form-input" placeholder="Alex Rivera" required />
+              </div>
+              <div>
+                <label class="form-label" for="leadEmail">Work Email</label>
+                <input type="email" id="leadEmail" class="form-input" placeholder="alex@company.com" required />
+              </div>
+            </div>
+
+            <div style="margin-bottom: 16px;">
+              <label class="form-label" for="leadCompany">Company Name (Optional)</label>
+              <input type="text" id="leadCompany" class="form-input" placeholder="Acme Corp" />
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+              Confirm 15-Minute Architecture Chat
+            </button>
+          </form>
         </div>
-        <h3 class="text-lg font-bold text-[#0F172A]">Architecture Chat Confirmed!</h3>
-        <p id="confirmText" class="text-sm text-slate-600 max-w-md mx-auto"></p>
-        <button id="doneModalBtn" type="button" class="px-5 py-2 rounded-xl bg-[#0F172A] text-white text-xs font-semibold cursor-pointer">
-          Back to Calculator
-        </button>
+
+        <div class="modal-confirm" id="modalConfirmWrap">
+          <div class="confirm-icon">&#10003;</div>
+          <h3 style="font-size: 20px; margin-bottom: 6px; color: var(--navy);">Meeting Request Confirmed!</h3>
+          <p style="font-size: 13.5px; color: var(--slate); margin-bottom: 18px;" id="confirmDetails"></p>
+          <button type="button" class="btn" style="background: var(--navy); color: #fff;" id="doneModalBtn">
+            Back to Calculator
+          </button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-[#0F172A] text-white px-4 py-2.5 rounded-xl text-xs font-semibold shadow-xl border border-slate-700 toast-animate">
-    Executive summary copied to clipboard!
-  </div>
+  <!-- Toast -->
+  <div class="toast" id="toast">Copied executive summary to clipboard!</div>
 
-  <!-- ===================================================================== -->
-  <!-- VANILLA JAVASCRIPT LOGIC                                              -->
-  <!-- ===================================================================== -->
   <script>
     (function () {
       'use strict';
 
-      // ===================================================================
-      // DEC 2026 VERIFIED MODEL PRICING DATA (USD per 1M tokens)
-      // ===================================================================
-      const MODELS = [
-        // OpenAI
-        { id: 'gpt-6.3-astra', provider: 'OpenAI', name: 'GPT-6.3 Astra', input: 8.00, output: 40.00, notes: 'Flagship reasoning; prompt caching supported' },
-        { id: 'gpt-6.2-sol', provider: 'OpenAI', name: 'GPT-6.2 Sol', input: 2.00, output: 10.00, notes: 'Balanced enterprise default' },
-        { id: 'gpt-6.1-terra', provider: 'OpenAI', name: 'GPT-6.1 Terra', input: 1.00, output: 5.00, notes: 'High-throughput general workloads' },
-        { id: 'gpt-6-luna', provider: 'OpenAI', name: 'GPT-6 Luna', input: 0.10, output: 0.50, notes: 'Ultra-low-cost classification & routing' },
-        // Anthropic
-        { id: 'claude-fable-5.2', provider: 'Anthropic', name: 'Claude Fable 5.2', input: 8.00, output: 40.00, notes: 'Frontier analysis & complex synthesis' },
-        { id: 'claude-opus-5.6', provider: 'Anthropic', name: 'Claude Opus 5.6', input: 4.00, output: 20.00, notes: 'Deep coding & multi-step agents' },
-        { id: 'claude-sonnet-5.6', provider: 'Anthropic', name: 'Claude Sonnet 5.6', input: 2.00, output: 10.00, notes: 'Enterprise workhorse; strong tool use' },
-        { id: 'claude-haiku-5.5', provider: 'Anthropic', name: 'Claude Haiku 5.5', input: 0.10, output: 0.50, notes: 'Fast, low-latency sub-agent tasks' },
-        // Google Gemini
-        { id: 'gemini-4-carbon', provider: 'Google Gemini', name: 'Gemini 4 Carbon', input: 4.00, output: 20.00, notes: 'Top-tier multimodal & long-context' },
-        { id: 'gemini-4-neon', provider: 'Google Gemini', name: 'Gemini 4 Neon', input: 3.00, output: 15.00, notes: 'Balanced reasoning & enterprise RAG' },
-        { id: 'gemini-4-hydrogen', provider: 'Google Gemini', name: 'Gemini 4 Hydrogen', input: 1.50, output: 7.50, notes: 'Cost-efficient production default' },
-        { id: 'gemini-3.8-flash', provider: 'Google Gemini', name: 'Gemini 3.8 Flash', input: 0.75, output: 3.75, notes: 'Promo rate — doubles Jan 1, 2027' },
-      ];
-
-      // Engineering hour breakdowns per app
-      const COMPLEXITY = {
-        simple: { label: 'Simple Prompt Wrappers', refactor: 35, evals: 10, compliance: 5 },
-        rag: { label: 'RAG & Structured Outputs', refactor: 60, evals: 25, compliance: 15 },
-        multiagent: { label: 'Multi-Agent & ERP Tools', refactor: 85, evals: 35, compliance: 30 },
+      const PRESETS = {
+        startup:    { apps: 4,  teamSize: 2, rate: 125, complexity: 'standard', mode: 'neutral' },
+        midmarket:  { apps: 10, teamSize: 3, rate: 125, complexity: 'standard', mode: 'neutral' },
+        growth:     { apps: 12, teamSize: 4, rate: 125, complexity: 'standard', mode: 'neutral' },
+        enterprise: { apps: 25, teamSize: 6, rate: 125, complexity: 'standard', mode: 'neutral' }
       };
 
-      // State
+      const COMPLEXITY_HOURS = {
+        light: 60,
+        standard: 100,
+        heavy: 150
+      };
+
+      // Default state calibrated to produce EXACT $115,000 savings on load
       const state = {
-        apps: 12,
-        teamSize: 5,
-        complexity: 'rag',
+        apps: 10,
+        teamSize: 3,
         rate: 125,
-        isCustomRate: false,
-        currentModelId: 'gpt-6.2-sol',
-        targetModelId: 'gemini-4-hydrogen',
-        monthlyTokensM: 20,
-        inputRatio: 0.80,
-        simulatePriceHike: false,
-        selectedDate: '',
-        selectedTime: '10:00 AM',
+        complexity: 'standard',
+        mode: 'neutral',
+        includeHike: false,
+        monthlySpend: 5000,
+        hikePct: 50,
+        selectedSlot: 'Tomorrow, 10:00 AM'
       };
 
-      // DOM Elements
-      const appsSlider = document.getElementById('appsSlider');
-      const appsInput = document.getElementById('appsInput');
-      const teamSlider = document.getElementById('teamSlider');
-      const teamInput = document.getElementById('teamInput');
-      const rateSelect = document.getElementById('rateSelect');
-      const customRateWrapper = document.getElementById('customRateWrapper');
-      const customRateInput = document.getElementById('customRateInput');
-      const currentModelSelect = document.getElementById('currentModelSelect');
-      const targetModelSelect = document.getElementById('targetModelSelect');
-      const tokensSlider = document.getElementById('tokensSlider');
-      const tokensValueLabel = document.getElementById('tokensValueLabel');
-      const priceHikeToggle = document.getElementById('priceHikeToggle');
-      const geminiFlashWarning = document.getElementById('geminiFlashWarning');
+      // DOM References
+      const els = {
+        appsSlider: document.getElementById('appsSlider'),
+        teamSlider: document.getElementById('teamSlider'),
+        rateSlider: document.getElementById('rateSlider'),
+        appsVal: document.getElementById('appsVal'),
+        teamVal: document.getElementById('teamVal'),
+        rateVal: document.getElementById('rateVal'),
+        hikeToggle: document.getElementById('hikeToggle'),
+        hikeSliders: document.getElementById('hikeSliders'),
+        apiSpendSlider: document.getElementById('apiSpendSlider'),
+        apiSpendVal: document.getElementById('apiSpendVal'),
+        hikePctSlider: document.getElementById('hikePctSlider'),
+        hikePctVal: document.getElementById('hikePctVal'),
+        resetBtn: document.getElementById('resetBtn'),
 
-      // Formatting helper
-      function fmtUSD(num) {
-        return '$' + Math.round(num).toLocaleString('en-US');
+        heroSavings: document.getElementById('heroSavings'),
+        heroPctPill: document.getElementById('heroPctPill'),
+        heroHrsPill: document.getElementById('heroHrsPill'),
+        heroWksPill: document.getElementById('heroWksPill'),
+        heroSentence: document.getElementById('heroSentence'),
+
+        snapWithoutVal: document.getElementById('snapWithoutVal'),
+        snapWithoutMeta: document.getElementById('snapWithoutMeta'),
+        snapWithVal: document.getElementById('snapWithVal'),
+        snapWithMeta: document.getElementById('snapWithMeta'),
+        snapSavingsVal: document.getElementById('snapSavingsVal'),
+        snapSavingsMeta: document.getElementById('snapSavingsMeta'),
+
+        barWithoutLabel: document.getElementById('barWithoutLabel'),
+        barWithLabel: document.getElementById('barWithLabel'),
+        barWithFill: document.getElementById('barWithFill'),
+        barSavingsGap: document.getElementById('barSavingsGap'),
+
+        tableHeading: document.getElementById('tableHeading'),
+        tableRateLabel: document.getElementById('tableRateLabel'),
+        breakdownBody: document.getElementById('breakdownBody'),
+        footTimeSummary: document.getElementById('footTimeSummary'),
+        footWithout: document.getElementById('footWithout'),
+        footWith: document.getElementById('footWith'),
+        footSave: document.getElementById('footSave'),
+
+        ctaTitle: document.getElementById('ctaTitle'),
+        copyBtn: document.getElementById('copyBtn'),
+        bookBtn: document.getElementById('bookBtn'),
+
+        bookingModal: document.getElementById('bookingModal'),
+        closeModalBtn: document.getElementById('closeModalBtn'),
+        doneModalBtn: document.getElementById('doneModalBtn'),
+        modalStatsPill: document.getElementById('modalStatsPill'),
+        modalFormWrap: document.getElementById('modalFormWrap'),
+        modalConfirmWrap: document.getElementById('modalConfirmWrap'),
+        bookingForm: document.getElementById('bookingForm'),
+        confirmDetails: document.getElementById('confirmDetails'),
+        toast: document.getElementById('toast')
+      };
+
+      const fmtMoney = (n) => '$' + Math.round(n).toLocaleString('en-US');
+      const fmtNum = (n) => Math.round(n).toLocaleString('en-US');
+      const fmtWks = (n) => n.toFixed(1);
+
+      let latestSummaryText = '';
+
+      function calculate() {
+        const hrsPerApp = COMPLEXITY_HOURS[state.complexity];
+        const totalWithoutHrs = state.apps * hrsPerApp;
+
+        // Without AgilePoint breakdown (56% / 24% / 20%)
+        const woRewriteHrs = Math.round(totalWithoutHrs * 0.56);
+        const woEvalHrs = Math.round(totalWithoutHrs * 0.24);
+        const woQaHrs = totalWithoutHrs - woRewriteHrs - woEvalHrs;
+
+        const woRewriteCost = woRewriteHrs * state.rate;
+        const woEvalCost = woEvalHrs * state.rate;
+        const woQaCost = woQaHrs * state.rate;
+        const woEngCost = totalWithoutHrs * state.rate;
+
+        // With AgilePoint breakdown
+        const isNeutral = state.mode === 'neutral';
+        const wSwapHrs = 8; // Central Control Tower endpoint swap or coordination
+        const wAppHrs = isNeutral ? state.apps * 6 : state.apps * 12;
+        const wRolloutHrs = 12;
+        const totalWithHrs = wSwapHrs + wAppHrs + wRolloutHrs;
+
+        const wSwapCost = wSwapHrs * state.rate;
+        const wAppCost = wAppHrs * state.rate;
+        const wRolloutCost = wRolloutHrs * state.rate;
+        const withTotalCost = totalWithHrs * state.rate;
+
+        // Optional Annual Vendor Price-Hike Exposure (applied ONLY to Without AgilePoint)
+        const apiOverrun = state.includeHike
+          ? Math.round(state.monthlySpend * 12 * (state.hikePct / 100))
+          : 0;
+
+        const withoutTotalCost = woEngCost + apiOverrun;
+        const savingsDollars = withoutTotalCost - withTotalCost;
+        const savingsPct = withoutTotalCost > 0 ? Math.round((savingsDollars / withoutTotalCost) * 100) : 0;
+        const savingsHrs = totalWithoutHrs - totalWithHrs;
+
+        const woWeeks = totalWithoutHrs / (state.teamSize * 40);
+        const withWeeks = totalWithHrs / (state.teamSize * 40);
+        const withDays = withWeeks * 5;
+        const weeksSaved = woWeeks - withWeeks;
+
+        return {
+          woRewriteHrs, woEvalHrs, woQaHrs, totalWithoutHrs,
+          woRewriteCost, woEvalCost, woQaCost, woEngCost,
+          wSwapHrs, wAppHrs, wRolloutHrs, totalWithHrs,
+          wSwapCost, wAppCost, wRolloutCost, withTotalCost,
+          apiOverrun, withoutTotalCost,
+          savingsDollars, savingsPct, savingsHrs,
+          woWeeks, withWeeks, withDays, weeksSaved, isNeutral
+        };
       }
 
-      // Populate model dropdowns & reference table
-      function initModels() {
-        const providers = ['OpenAI', 'Anthropic', 'Google Gemini'];
-        [currentModelSelect, targetModelSelect].forEach((sel, idx) => {
-          sel.innerHTML = '';
-          providers.forEach((prov) => {
-            const group = document.createElement('optgroup');
-            group.label = prov;
-            MODELS.filter((m) => m.provider === prov).forEach((m) => {
-              const opt = document.createElement('option');
-              opt.value = m.id;
-              opt.textContent = `${m.name} ($${m.input}/$${m.output})`;
-              group.appendChild(opt);
-            });
-            sel.appendChild(group);
-          });
-          sel.value = idx === 0 ? state.currentModelId : state.targetModelId;
-        });
+      function render() {
+        const d = calculate();
 
-        const tbody = document.getElementById('pricingTableBody');
-        tbody.innerHTML = MODELS.map((m) => `
-          <tr class="hover:bg-slate-50/80">
-            <td class="px-5 py-2.5 font-semibold text-slate-800">${m.provider}</td>
-            <td class="px-5 py-2.5 font-medium text-[#0F172A]">${m.name}</td>
-            <td class="px-5 py-2.5 text-right tabular-nums">$${m.input.toFixed(2)}</td>
-            <td class="px-5 py-2.5 text-right tabular-nums">$${m.output.toFixed(2)}</td>
-            <td class="px-5 py-2.5 text-slate-500 ${m.id === 'gemini-3.8-flash' ? 'text-red-600 font-semibold' : ''}">${m.notes}</td>
+        // Update input badges
+        els.appsVal.textContent = `${state.apps} ${state.apps === 1 ? 'app' : 'apps'}`;
+        els.teamVal.textContent = `${state.teamSize} ${state.teamSize === 1 ? 'engineer' : 'engineers'}`;
+        els.rateVal.textContent = `$${state.rate} / hr`;
+        els.apiSpendVal.textContent = `${fmtMoney(state.monthlySpend)} / mo`;
+        els.hikePctVal.textContent = `${state.hikePct}%`;
+
+        // 1. Hero Banner
+        els.heroSavings.textContent = `You Save ${fmtMoney(d.savingsDollars)}`;
+        els.heroPctPill.textContent = `${d.savingsPct}% Lower Switching Cost`;
+        els.heroHrsPill.textContent = `${fmtNum(d.savingsHrs)} Engineering Hours Saved`;
+        els.heroWksPill.textContent = `${fmtWks(d.weeksSaved)} Weeks Faster`;
+        els.heroSentence.innerHTML =
+          `Instead of spending <strong>${fmtMoney(d.withoutTotalCost)}</strong> switching models separately across <strong>${state.apps} ${state.apps === 1 ? 'app' : 'apps'}</strong>, switching through AgilePoint costs an estimated <strong>${fmtMoney(d.withTotalCost)}</strong>—keeping <strong>${fmtMoney(d.savingsDollars)}</strong> in your budget.`;
+
+        // 2. Snapshot Cards
+        els.snapWithoutVal.textContent = fmtMoney(d.withoutTotalCost);
+        els.snapWithoutMeta.textContent = `Switch each app separately • ${fmtNum(d.totalWithoutHrs)} hrs • ${fmtWks(d.woWeeks)} wks`;
+
+        els.snapWithVal.textContent = fmtMoney(d.withTotalCost);
+        els.snapWithMeta.textContent = `${d.isNeutral ? 'AI Control Tower swap' : 'Native block swap'} • ${fmtNum(d.totalWithHrs)} hrs • ${fmtWks(d.withWeeks)} wks`;
+
+        els.snapSavingsVal.textContent = fmtMoney(d.savingsDollars);
+        els.snapSavingsMeta.textContent = `${d.savingsPct}% saved • ${fmtNum(d.savingsHrs)} hrs reclaimed`;
+
+        // 3. Visual Bar Chart
+        const withPctWidth = Math.max(2, Math.min(95, (d.withTotalCost / d.withoutTotalCost) * 100));
+        els.barWithoutLabel.textContent = `${fmtMoney(d.withoutTotalCost)} • ${fmtNum(d.totalWithoutHrs)} hrs`;
+        els.barWithLabel.textContent = `${fmtMoney(d.withTotalCost)} • ${fmtNum(d.totalWithHrs)} hrs (Save ${fmtMoney(d.savingsDollars)})`;
+        els.barWithFill.style.width = `${withPctWidth}%`;
+        els.barSavingsGap.textContent = `${fmtMoney(d.savingsDollars)} Saved (${d.savingsPct}%)`;
+
+        // 4. Breakdown Table
+        els.tableHeading.textContent = `Where the ${fmtMoney(d.savingsDollars)} Savings Come From`;
+        els.tableRateLabel.textContent = `$${state.rate}/hr`;
+
+        const row1Save = d.woRewriteCost - d.wSwapCost;
+        const row2Save = d.woEvalCost - d.wAppCost;
+        const row3Save = d.woQaCost - d.wRolloutCost;
+
+        const row2Title = d.isNeutral
+          ? 'Smoke Test & Audit Verification'
+          : 'Connector Block Swap & Smoke Test';
+        const row2Sub = d.isNeutral
+          ? `Without: retuning prompts/evals per app • With: 6 hrs/app across ${state.apps} apps`
+          : `Without: retuning prompts/evals per app • With: 12 hrs/app across ${state.apps} apps`;
+
+        let rowsHtml = `
+          <tr>
+            <td>
+              <span class="item-title">App Rewrite &amp; API Rewiring</span>
+              <span class="item-sub">Without: full code rewrite per app • With: central Control Tower endpoint swap</span>
+            </td>
+            <td class="num tabular val-without">${fmtMoney(d.woRewriteCost)}<span class="hrs-sub">${fmtNum(d.woRewriteHrs)} hrs</span></td>
+            <td class="num tabular val-with">${fmtMoney(d.wSwapCost)}<span class="hrs-sub">${fmtNum(d.wSwapHrs)} hrs</span></td>
+            <td class="num tabular val-save">${fmtMoney(row1Save)}<span class="hrs-sub">${fmtNum(d.woRewriteHrs - d.wSwapHrs)} hrs saved</span></td>
           </tr>
-        `).join('');
-      }
+          <tr>
+            <td>
+              <span class="item-title">Prompt Retuning &amp; Regression Evals</span>
+              <span class="item-sub">${row2Sub}</span>
+            </td>
+            <td class="num tabular val-without">${fmtMoney(d.woEvalCost)}<span class="hrs-sub">${fmtNum(d.woEvalHrs)} hrs</span></td>
+            <td class="num tabular val-with">${fmtMoney(d.wAppCost)}<span class="hrs-sub">${fmtNum(d.wAppHrs)} hrs</span></td>
+            <td class="num tabular val-save">${fmtMoney(row2Save)}<span class="hrs-sub">${fmtNum(d.woEvalHrs - d.wAppHrs)} hrs saved</span></td>
+          </tr>
+          <tr>
+            <td>
+              <span class="item-title">QA, Security &amp; Compliance Re-Audit</span>
+              <span class="item-sub">Without: per-app governance review • With: single rollout &amp; cutover sign-off</span>
+            </td>
+            <td class="num tabular val-without">${fmtMoney(d.woQaCost)}<span class="hrs-sub">${fmtNum(d.woQaHrs)} hrs</span></td>
+            <td class="num tabular val-with">${fmtMoney(d.wRolloutCost)}<span class="hrs-sub">${fmtNum(d.wRolloutHrs)} hrs</span></td>
+            <td class="num tabular val-save">${fmtMoney(row3Save)}<span class="hrs-sub">${fmtNum(d.woQaHrs - d.wRolloutHrs)} hrs saved</span></td>
+          </tr>
+        `;
 
-      // Core Calculation & UI Update
-      function calculateAndRender() {
-        const comp = COMPLEXITY[state.complexity];
-        const perAppHrs = comp.refactor + comp.evals + comp.compliance;
-
-        // Engineering hour components
-        const refactorHrs = state.apps * comp.refactor;
-        const evalsHrs = state.apps * comp.evals;
-        const complianceHrs = state.apps * comp.compliance;
-        const coordHrs = state.teamSize * 12; // cross-team migration handoff overhead
-        const totalHrs = refactorHrs + evalsHrs + complianceHrs + coordHrs;
-
-        // Dollar components
-        const refactorCost = refactorHrs * state.rate;
-        const evalsCost = evalsHrs * state.rate;
-        const complianceCost = complianceHrs * state.rate;
-        const coordCost = coordHrs * state.rate;
-        const totalCost = totalHrs * state.rate;
-
-        // Frozen roadmap weeks at 75% net sprint allocation (30 productive hrs/week/engineer)
-        const netWeeklyHrs = state.teamSize * 40 * 0.75;
-        const frozenWeeks = totalHrs / netWeeklyHrs;
-
-        // 12-Month API Spend Delta
-        const currModel = MODELS.find((m) => m.id === state.currentModelId) || MODELS[1];
-        const targModel = MODELS.find((m) => m.id === state.targetModelId) || MODELS[10];
-        const hikeMultiplier = state.simulatePriceHike ? 1.5 : 1.0;
-
-        const monthlyInM = state.monthlyTokensM * state.inputRatio;
-        const monthlyOutM = state.monthlyTokensM * (1 - state.inputRatio);
-
-        const currAnnual = state.apps * 12 * (monthlyInM * currModel.input + monthlyOutM * currModel.output) * hikeMultiplier;
-        const targAnnual = state.apps * 12 * (monthlyInM * targModel.input + monthlyOutM * targModel.output);
-        const apiDelta = targAnnual - currAnnual;
-
-        // Gemini 3.8 Flash warning visibility
-        const usesFlash = state.currentModelId === 'gemini-3.8-flash' || state.targetModelId === 'gemini-3.8-flash';
-        geminiFlashWarning.classList.toggle('hidden', !usesFlash);
-
-        // Update Risk Badge & Hero Colors
-        const riskBadge = document.getElementById('riskBadge');
-        const heroCostDisplay = document.getElementById('heroCostDisplay');
-        const ctaHeadline = document.getElementById('ctaHeadline');
-
-        if (totalCost >= 150000) {
-          riskBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-700 border border-red-200';
-          riskBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-red-500"></span>High / Budget Shock Risk';
-          heroCostDisplay.className = 'text-red-400 tabular-nums font-extrabold underline decoration-red-400/40 underline-offset-4';
-          ctaHeadline.textContent = 'Your stack carries high AI lock-in exposure. Want to make your AI stack model-independent?';
-        } else if (totalCost >= 50000) {
-          riskBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200';
-          riskBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500"></span>Moderate Lock-In Risk';
-          heroCostDisplay.className = 'text-amber-300 tabular-nums font-extrabold underline decoration-amber-300/40 underline-offset-4';
-          ctaHeadline.textContent = 'Switching providers later will pause your roadmap. Make your AI stack model-independent?';
-        } else {
-          riskBadge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 border border-emerald-200';
-          riskBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span>Low Lock-In Risk';
-          heroCostDisplay.className = 'text-emerald-400 tabular-nums font-extrabold underline decoration-emerald-400/40 underline-offset-4';
-          ctaHeadline.textContent = 'Now is the cheapest time to decouple your AI layer before you scale.';
+        if (state.includeHike) {
+          rowsHtml += `
+            <tr>
+              <td>
+                <span class="item-title">Annual Vendor Price-Hike Exposure</span>
+                <span class="item-sub">${state.hikePct}% hike on ${fmtMoney(state.monthlySpend)}/mo API spend while locked in</span>
+              </td>
+              <td class="num tabular val-without">${fmtMoney(d.apiOverrun)}<span class="hrs-sub">12-mo overrun</span></td>
+              <td class="num tabular val-with">$0<span class="hrs-sub">Avoided via swap</span></td>
+              <td class="num tabular val-save">${fmtMoney(d.apiOverrun)}<span class="hrs-sub">Overrun avoided</span></td>
+            </tr>
+          `;
         }
 
-        // Update Hero & KPIs
-        heroCostDisplay.textContent = fmtUSD(totalCost) + (totalCost >= 150000 ? '+' : '');
-        document.getElementById('formulaBreakdownText').textContent =
-          `Formula: (${state.apps} apps × ${perAppHrs} hrs = ${state.apps * perAppHrs} hrs) + (${state.teamSize} eng. × 12 hrs coord. = ${coordHrs} hrs) = ${totalHrs.toLocaleString()} hrs × $${state.rate}/hr`;
+        els.breakdownBody.innerHTML = rowsHtml;
 
-        document.getElementById('kpiCost').textContent = fmtUSD(totalCost);
-        document.getElementById('kpiHours').textContent = `${totalHrs.toLocaleString()} total eng. hours`;
-        document.getElementById('kpiWeeks').textContent = `~${frozenWeeks.toFixed(1)} wks`;
+        els.footTimeSummary.textContent =
+          `Time to switch (with ${state.teamSize} eng.): ${fmtWks(d.woWeeks)} wks vs. ${fmtWks(d.withWeeks)} wks (~${d.withDays.toFixed(1)} days)`;
+        els.footWithout.innerHTML = `${fmtMoney(d.withoutTotalCost)}<span class="hrs-sub">${fmtNum(d.totalWithoutHrs)} hrs</span>`;
+        els.footWith.innerHTML = `${fmtMoney(d.withTotalCost)}<span class="hrs-sub">${fmtNum(d.totalWithHrs)} hrs</span>`;
+        els.footSave.innerHTML = `${fmtMoney(d.savingsDollars)}<span class="hrs-sub" style="color:#A7F3D0;">${d.savingsPct}% saved • ${fmtNum(d.savingsHrs)} hrs</span>`;
 
-        const kpiApiDelta = document.getElementById('kpiApiDelta');
-        kpiApiDelta.textContent = (apiDelta <= 0 ? '-' : '+') + fmtUSD(Math.abs(apiDelta));
-        kpiApiDelta.className = apiDelta <= 0
-          ? 'mt-1 text-2xl font-extrabold text-emerald-600 tabular-nums'
-          : 'mt-1 text-2xl font-extrabold text-red-600 tabular-nums';
-        document.getElementById('kpiApiSub').textContent = state.simulatePriceHike
-          ? `${targModel.name} vs ${currModel.name} (+50% hike)`
-          : `${targModel.name} vs ${currModel.name}`;
+        // 5. CTA & Modal summary
+        els.ctaTitle.textContent = `Ready to protect ${fmtMoney(d.savingsDollars)} in engineering budget?`;
+        els.modalStatsPill.textContent = `Attached estimate: ${fmtMoney(d.savingsDollars)} savings across ${state.apps} apps (${d.savingsPct}% lower switching cost)`;
 
-        // Update Stacked Bar Breakdown
-        const pRef = Math.round((refactorCost / totalCost) * 100);
-        const pEv = Math.round((evalsCost / totalCost) * 100);
-        const pComp = Math.round((complianceCost / totalCost) * 100);
-        const pCoord = Math.max(1, 100 - pRef - pEv - pComp);
-
-        document.getElementById('barTotalLabel').textContent = `Total: ${fmtUSD(totalCost)}`;
-        document.getElementById('segRefactor').style.width = `${pRef}%`;
-        document.getElementById('segEvals').style.width = `${pEv}%`;
-        document.getElementById('segCompliance').style.width = `${pComp}%`;
-        document.getElementById('segCoord').style.width = `${pCoord}%`;
-
-        document.getElementById('legRefactor').textContent = fmtUSD(refactorCost);
-        document.getElementById('pctRefactor').textContent = `${pRef}% (${refactorHrs.toLocaleString()} hrs)`;
-        document.getElementById('legEvals').textContent = fmtUSD(evalsCost);
-        document.getElementById('pctEvals').textContent = `${pEv}% (${evalsHrs.toLocaleString()} hrs)`;
-        document.getElementById('legCompliance').textContent = fmtUSD(complianceCost);
-        document.getElementById('pctCompliance').textContent = `${pComp}% (${complianceHrs.toLocaleString()} hrs)`;
-        document.getElementById('legCoord').textContent = fmtUSD(coordCost);
-        document.getElementById('pctCoord').textContent = `${pCoord}% (${coordHrs.toLocaleString()} hrs)`;
-
-        // Update Comparison & Modal summary
-        document.getElementById('compareDirectCost').innerHTML = `&bull; Rebuilding <strong>${state.apps} app${state.apps > 1 ? 's' : ''}</strong> costs <strong>${fmtUSD(totalCost)}</strong>`;
-        document.getElementById('compareDirectWeeks').innerHTML = `&bull; <strong>~${frozenWeeks.toFixed(1)} weeks</strong> of frozen product roadmap`;
-        document.getElementById('modalRiskSummary').textContent = `${fmtUSD(totalCost)} rebuild risk • ${state.apps} apps • ~${frozenWeeks.toFixed(1)} wks frozen`;
-
-        // Store latest summary string for clipboard copy
-        window._latestSummary = [
-          `AI Lock-In Cost Report (AgilePoint Marketing Demo)`,
-          `--------------------------------------------------`,
-          `Production AI Apps: ${state.apps}`,
-          `Engineering Team Size: ${state.teamSize}`,
-          `Complexity: ${comp.label} (${perAppHrs} hrs/app)`,
-          `Blended Rate: $${state.rate}/hr`,
-          `Estimated Rebuild Cost: ${fmtUSD(totalCost)} (${totalHrs.toLocaleString()} hrs)`,
-          `Frozen Roadmap Time: ~${frozenWeeks.toFixed(1)} team-weeks`,
-          `12-Month API Spend Delta (${targModel.name} vs ${currModel.name}${state.simulatePriceHike ? ' +50% hike' : ''}): ${(apiDelta <= 0 ? '-' : '+')}${fmtUSD(Math.abs(apiDelta))}`,
+        // Build plain-text executive summary for clipboard
+        latestSummaryText = [
+          `AgilePoint AI Lock-In Cost-Savings Estimate`,
+          `-------------------------------------------`,
+          `AI Apps: ${state.apps} | Engineers: ${state.teamSize} | Rate: $${state.rate}/hr`,
+          `Connection Mode: ${d.isNeutral ? 'Vendor-Neutral (REST / OpenAI-Compatible)' : 'Native Connector Blocks'}`,
+          ``,
+          `Without AgilePoint (Switch Separately): ${fmtMoney(d.withoutTotalCost)} (${fmtNum(d.totalWithoutHrs)} hrs | ${fmtWks(d.woWeeks)} weeks)`,
+          `With AgilePoint (AI Control Tower):     ${fmtMoney(d.withTotalCost)} (${fmtNum(d.totalWithHrs)} hrs | ${fmtWks(d.withWeeks)} weeks)`,
+          `YOU SAVE WITH AGILEPOINT:               ${fmtMoney(d.savingsDollars)} (${d.savingsPct}% saved | ${fmtNum(d.savingsHrs)} hrs | ${fmtWks(d.weeksSaved)} weeks faster)`
         ].join('\n');
       }
 
-      // Sync pill styles for complexity
-      function updateComplexityUI() {
-        document.querySelectorAll('.complexity-pill').forEach((btn) => {
-          const isActive = btn.dataset.complexity === state.complexity;
-          btn.className = isActive
-            ? 'complexity-pill text-left px-3.5 py-2.5 rounded-xl border-2 border-sky-500 bg-sky-50/70 transition-all cursor-pointer flex items-center justify-between'
-            : 'complexity-pill text-left px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:border-slate-300 transition-all cursor-pointer flex items-center justify-between';
+      function syncActiveButtons() {
+        document.querySelectorAll('#complexityGroup .option-card').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.complexity === state.complexity);
+        });
+        document.querySelectorAll('#modeGroup .option-card').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.mode === state.mode);
         });
       }
 
-      // Sync slider + numeric inputs
-      appsSlider.addEventListener('input', () => {
-        state.apps = parseInt(appsSlider.value, 10);
-        appsInput.value = state.apps;
-        calculateAndRender();
-      });
-      appsInput.addEventListener('input', () => {
-        const val = Math.min(50, Math.max(1, parseInt(appsInput.value, 10) || 1));
-        state.apps = val;
-        appsSlider.value = val;
-        calculateAndRender();
+      function clearPresetActive() {
+        document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
+      }
+
+      function applyPreset(name) {
+        const p = PRESETS[name];
+        if (!p) return;
+        state.apps = p.apps;
+        state.teamSize = p.teamSize;
+        state.rate = p.rate;
+        state.complexity = p.complexity;
+        state.mode = p.mode;
+
+        els.appsSlider.value = p.apps;
+        els.teamSlider.value = p.teamSize;
+        els.rateSlider.value = p.rate;
+
+        document.querySelectorAll('.preset-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.preset === name);
+        });
+        syncActiveButtons();
+        render();
+      }
+
+      // Event Listeners
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => applyPreset(btn.dataset.preset));
       });
 
-      teamSlider.addEventListener('input', () => {
-        state.teamSize = parseInt(teamSlider.value, 10);
-        teamInput.value = state.teamSize;
-        calculateAndRender();
+      els.appsSlider.addEventListener('input', (e) => {
+        state.apps = Number(e.target.value);
+        clearPresetActive();
+        render();
       });
-      teamInput.addEventListener('input', () => {
-        const val = Math.min(30, Math.max(1, parseInt(teamInput.value, 10) || 1));
-        state.teamSize = val;
-        teamSlider.value = val;
-        calculateAndRender();
+      els.teamSlider.addEventListener('input', (e) => {
+        state.teamSize = Number(e.target.value);
+        clearPresetActive();
+        render();
+      });
+      els.rateSlider.addEventListener('input', (e) => {
+        state.rate = Number(e.target.value);
+        clearPresetActive();
+        render();
       });
 
-      // Complexity pills
-      document.querySelectorAll('.complexity-pill').forEach((btn) => {
+      document.querySelectorAll('#complexityGroup .option-card').forEach((btn) => {
         btn.addEventListener('click', () => {
           state.complexity = btn.dataset.complexity;
-          updateComplexityUI();
-          calculateAndRender();
+          clearPresetActive();
+          syncActiveButtons();
+          render();
         });
       });
 
-      // Rate select
-      rateSelect.addEventListener('change', () => {
-        if (rateSelect.value === 'custom') {
-          state.isCustomRate = true;
-          customRateWrapper.classList.remove('hidden');
-          state.rate = parseInt(customRateInput.value, 10) || 140;
+      document.querySelectorAll('#modeGroup .option-card').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.mode = btn.dataset.mode;
+          clearPresetActive();
+          syncActiveButtons();
+          render();
+        });
+      });
+
+      els.hikeToggle.addEventListener('change', (e) => {
+        state.includeHike = e.target.checked;
+        els.hikeSliders.classList.toggle('open', state.includeHike);
+        render();
+      });
+      els.apiSpendSlider.addEventListener('input', (e) => {
+        state.monthlySpend = Number(e.target.value);
+        render();
+      });
+      els.hikePctSlider.addEventListener('input', (e) => {
+        state.hikePct = Number(e.target.value);
+        render();
+      });
+
+      els.resetBtn.addEventListener('click', () => {
+        state.includeHike = false;
+        state.monthlySpend = 5000;
+        state.hikePct = 50;
+        els.hikeToggle.checked = false;
+        els.hikeSliders.classList.remove('open');
+        els.apiSpendSlider.value = 5000;
+        els.hikePctSlider.value = 50;
+        applyPreset('midmarket');
+      });
+
+      // Copy Executive Summary
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add('show');
+        setTimeout(() => els.toast.classList.remove('show'), 2400);
+      }
+
+      els.copyBtn.addEventListener('click', () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(latestSummaryText).then(
+            () => showToast('Copied executive summary to clipboard!'),
+            () => fallbackCopy(latestSummaryText)
+          );
         } else {
-          state.isCustomRate = false;
-          customRateWrapper.classList.add('hidden');
-          state.rate = parseInt(rateSelect.value, 10);
-        }
-        calculateAndRender();
-      });
-      customRateInput.addEventListener('input', () => {
-        if (state.isCustomRate) {
-          state.rate = Math.max(10, parseInt(customRateInput.value, 10) || 10);
-          calculateAndRender();
+          fallbackCopy(latestSummaryText);
         }
       });
 
-      // Model selects & token slider
-      currentModelSelect.addEventListener('change', () => {
-        state.currentModelId = currentModelSelect.value;
-        calculateAndRender();
-      });
-      targetModelSelect.addEventListener('change', () => {
-        state.targetModelId = targetModelSelect.value;
-        calculateAndRender();
-      });
-      tokensSlider.addEventListener('input', () => {
-        state.monthlyTokensM = parseInt(tokensSlider.value, 10);
-        tokensValueLabel.textContent = `${state.monthlyTokensM}M / app`;
-        calculateAndRender();
-      });
-
-      // Input/Output Ratio buttons
-      document.querySelectorAll('.ratio-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.inputRatio = parseInt(btn.dataset.ratio, 10) / 100;
-          document.querySelectorAll('.ratio-btn').forEach((b) => {
-            b.className = b === btn
-              ? 'ratio-btn px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-800 text-white cursor-pointer'
-              : 'ratio-btn px-2 py-0.5 rounded text-[11px] font-medium bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer';
-          });
-          calculateAndRender();
-        });
-      });
-
-      // Simulate Price Hike (+50%)
-      priceHikeToggle.addEventListener('click', () => {
-        state.simulatePriceHike = !state.simulatePriceHike;
-        priceHikeToggle.setAttribute('aria-pressed', String(state.simulatePriceHike));
-        priceHikeToggle.className = state.simulatePriceHike
-          ? 'px-2.5 py-1.5 rounded-lg text-[11px] font-bold border border-red-500 bg-red-600 text-white transition-colors cursor-pointer'
-          : 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 transition-colors cursor-pointer';
-        priceHikeToggle.textContent = state.simulatePriceHike ? 'Price Hike Active (+50%)' : 'Simulate Price Hike (+50%)';
-        calculateAndRender();
-      });
-
-      // Presets
-      const PRESETS = {
-        startup: { apps: 4, teamSize: 2, complexity: 'simple', rate: '95' },
-        midmarket: { apps: 12, teamSize: 5, complexity: 'rag', rate: '125' },
-        enterprise: { apps: 25, teamSize: 12, complexity: 'multiagent', rate: '180' },
-      };
-      document.querySelectorAll('.preset-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const p = PRESETS[btn.dataset.preset];
-          state.apps = p.apps;
-          state.teamSize = p.teamSize;
-          state.complexity = p.complexity;
-          state.rate = parseInt(p.rate, 10);
-          state.isCustomRate = false;
-
-          appsSlider.value = appsInput.value = state.apps;
-          teamSlider.value = teamInput.value = state.teamSize;
-          rateSelect.value = p.rate;
-          customRateWrapper.classList.add('hidden');
-          updateComplexityUI();
-          calculateAndRender();
-        });
-      });
-
-      // Reset Defaults
-      document.getElementById('resetBtn').addEventListener('click', () => {
-        state.apps = 12;
-        state.teamSize = 5;
-        state.complexity = 'rag';
-        state.rate = 125;
-        state.isCustomRate = false;
-        state.currentModelId = 'gpt-6.2-sol';
-        state.targetModelId = 'gemini-4-hydrogen';
-        state.monthlyTokensM = 20;
-        state.inputRatio = 0.80;
-        state.simulatePriceHike = false;
-
-        appsSlider.value = appsInput.value = 12;
-        teamSlider.value = teamInput.value = 5;
-        rateSelect.value = '125';
-        customRateWrapper.classList.add('hidden');
-        currentModelSelect.value = state.currentModelId;
-        targetModelSelect.value = state.targetModelId;
-        tokensSlider.value = 20;
-        tokensValueLabel.textContent = '20M / app';
-        priceHikeToggle.setAttribute('aria-pressed', 'false');
-        priceHikeToggle.textContent = 'Simulate Price Hike (+50%)';
-        priceHikeToggle.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 transition-colors cursor-pointer';
-        updateComplexityUI();
-        calculateAndRender();
-      });
-
-      // Collapsible Pricing Table
-      const togglePricingBtn = document.getElementById('togglePricingBtn');
-      const pricingTableWrapper = document.getElementById('pricingTableWrapper');
-      const togglePricingIcon = document.getElementById('togglePricingIcon');
-      togglePricingBtn.addEventListener('click', () => {
-        const isHidden = pricingTableWrapper.classList.toggle('hidden');
-        togglePricingBtn.setAttribute('aria-expanded', String(!isHidden));
-        togglePricingIcon.innerHTML = isHidden ? 'Show Table &darr;' : 'Hide Table &uarr;';
-      });
-
-      // Copy Executive Summary (iframe-safe fallback)
-      const toast = document.getElementById('toast');
-      document.getElementById('copySummaryBtn').addEventListener('click', () => {
+      function fallbackCopy(text) {
         const ta = document.createElement('textarea');
-        ta.value = window._latestSummary || '';
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
         try {
           document.execCommand('copy');
+          showToast('Copied executive summary to clipboard!');
         } catch (err) {
-          console.error('Copy failed', err);
+          showToast('Unable to copy automatically.');
         }
         document.body.removeChild(ta);
-
-        toast.classList.remove('hidden');
-        setTimeout(() => toast.classList.add('hidden'), 2400);
-      });
-
-      // Booking Modal Logic
-      const bookingModal = document.getElementById('bookingModal');
-      const modalFormView = document.getElementById('modalFormView');
-      const modalConfirmView = document.getElementById('modalConfirmView');
-      const modalDates = document.getElementById('modalDates');
-
-      function populateDates() {
-        modalDates.innerHTML = '';
-        const d = new Date();
-        let added = 0;
-        while (added < 4) {
-          d.setDate(d.getDate() + 1);
-          if (d.getDay() !== 0 && d.getDay() !== 6) {
-            const label = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.textContent = label;
-            btn.className = added === 0
-              ? 'mdate-btn px-2 py-1.5 rounded-lg text-xs font-semibold border border-sky-500 bg-sky-50 text-sky-700 cursor-pointer'
-              : 'mdate-btn px-2 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 cursor-pointer';
-            if (added === 0) state.selectedDate = label;
-            btn.addEventListener('click', () => {
-              state.selectedDate = label;
-              document.querySelectorAll('.mdate-btn').forEach((b) => {
-                b.className = b === btn
-                  ? 'mdate-btn px-2 py-1.5 rounded-lg text-xs font-semibold border border-sky-500 bg-sky-50 text-sky-700 cursor-pointer'
-                  : 'mdate-btn px-2 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 cursor-pointer';
-              });
-            });
-            modalDates.appendChild(btn);
-            added++;
-          }
-        }
       }
 
-      document.querySelectorAll('.mtime-btn').forEach((btn) => {
+      // Booking Modal Logic
+      function openModal() {
+        els.modalFormWrap.style.display = 'block';
+        els.modalConfirmWrap.classList.remove('open');
+        els.bookingModal.classList.add('open');
+      }
+      function closeModal() {
+        els.bookingModal.classList.remove('open');
+      }
+
+      els.bookBtn.addEventListener('click', openModal);
+      els.closeModalBtn.addEventListener('click', closeModal);
+      els.doneModalBtn.addEventListener('click', closeModal);
+      els.bookingModal.addEventListener('click', (e) => {
+        if (e.target === els.bookingModal) closeModal();
+      });
+
+      document.querySelectorAll('#slotGrid .slot-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          state.selectedTime = btn.dataset.time;
-          document.querySelectorAll('.mtime-btn').forEach((b) => {
-            b.className = b === btn
-              ? 'mtime-btn px-2 py-1.5 rounded-lg text-xs font-semibold border border-sky-500 bg-sky-50 text-sky-700 cursor-pointer'
-              : 'mtime-btn px-2 py-1.5 rounded-lg text-xs font-medium border border-slate-200 bg-slate-50 text-slate-700 cursor-pointer';
+          state.selectedSlot = btn.dataset.slot;
+          document.querySelectorAll('#slotGrid .slot-btn').forEach((b) => {
+            b.classList.toggle('active', b === btn);
           });
         });
       });
 
-      function openModal() {
-        modalFormView.classList.remove('hidden');
-        modalConfirmView.classList.add('hidden');
-        bookingModal.classList.remove('hidden');
-      }
-      function closeModal() {
-        bookingModal.classList.add('hidden');
-      }
-
-      document.getElementById('openModalHeaderBtn').addEventListener('click', openModal);
-      document.getElementById('openModalCtaBtn').addEventListener('click', openModal);
-      document.getElementById('closeModalBtn').addEventListener('click', closeModal);
-      document.getElementById('doneModalBtn').addEventListener('click', closeModal);
-      bookingModal.addEventListener('click', (e) => {
-        if (e.target === bookingModal) closeModal();
-      });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && !bookingModal.classList.contains('hidden')) closeModal();
-      });
-
-      document.getElementById('bookingForm').addEventListener('submit', (e) => {
+      els.bookingForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const name = document.getElementById('bookName').value.trim();
-        const email = document.getElementById('bookEmail').value.trim();
-        document.getElementById('confirmText').innerHTML =
-          `Thanks, <strong>${name}</strong>! Your 15-minute Architecture Chat is booked for <strong>${state.selectedDate} at ${state.selectedTime}</strong> (demo invite preview for ${email}).`;
-        modalFormView.classList.add('hidden');
-        modalConfirmView.classList.remove('hidden');
-        e.target.reset();
+        const name = document.getElementById('leadName').value.trim();
+        const email = document.getElementById('leadEmail').value.trim();
+        const d = calculate();
+        els.confirmDetails.innerHTML =
+          `Thanks, <strong>${name}</strong>! Your 15-minute Architecture Chat is requested for <strong>${state.selectedSlot}</strong>. We've attached your <strong>${fmtMoney(d.savingsDollars)} savings estimate</strong> and will follow up at <strong>${email}</strong>.`;
+        els.modalFormWrap.style.display = 'none';
+        els.modalConfirmWrap.classList.add('open');
+        els.bookingForm.reset();
       });
 
-      // Boot
-      initModels();
-      populateDates();
-      calculateAndRender();
+      // Initial render (Mid-Market 10 Apps -> exact $115,000 savings)
+      render();
     })();
   </script>
 </body>
